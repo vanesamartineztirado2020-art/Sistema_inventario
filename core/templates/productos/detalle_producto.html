@@ -1,0 +1,13 @@
+{% extends 'productos/base.html' %}
+
+{% block title %}Listado de Productos{% endblock %}
+
+{% block content %}
+    <h1 class="text-center text-primary">Se esta mostrando el producto {{producto.nombre}}</h1>
+    <h1 class="text-secondary" >Producto: {{producto.nombre}}</h1>
+    <h1 class="text-secondary" >Categoria: {{producto.categoria.nombre}}</h1>
+    <h1 class="text-secondary" >Stock: {{producto.stock}}</h1>
+    <h1 class="text-secondary" >Precio: {{producto.precio}} Bs. Por unidad</h1>
+    <h1 class="text-secondary" >Proveedor: {{producto.proveedor}}</h1>
+    <a  class="btn btn-info" href="{%url 'productos:productos'%}">Volver</a>
+{% endblock %}

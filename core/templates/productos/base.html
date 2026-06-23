@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Sistema de Inventario{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4 shadow">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'productos:productos' %}">Inventario</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'productos' %}active{% endif %}" aria-current="page" href="{% url 'productos:productos' %}">Productos</a>
+                        </li>
+                        <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'categorias' %}active{% endif %}" href="{% url 'productos:categorias' %}">Categorias</a>
+                        </li>
+                        <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'proveedores' %}active{% endif %}"
+                         href="{%url 'productos:proveedores'%}">Proveedores</a>
+                        </li>
+                       
+                    </ul>
+                    <div class="collapse navbar-collapse" id="navbarNav">
+                        <ul class="navbar-nav ms-auto">
+                            {% if user.is_authenticated %}
+                                <li class="nav-item"><a class="nav-link disabled active" href="" aria-disabled="true">{{user.username}}</a></li>
+                                <li class="nav-item"><a class="nav-link btn btn-danger" href="{% url 'productos:logout' %}">Cerrar sesión</a></li>
+                            {% else %}
+                                <li class="nav-item"><a class="nav-link btn btn-success" href="{% url 'productos:login' %}">Iniciar sesión</a></li>
+                                <li class="nav-item"><a class="nav-link btn btn-secondary" href="{% url 'productos:register' %}">Registrarse</a></li>
+                            {% endif %}
+                        </ul>
+                    </div>
+                </div>
+            
+        </div>
+    </nav>
+
+    <!-- Contenido principal -->
+    <main class="container py-4">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-3 mt-4">
+        <p>&copy; 2026 - Sistema de Inventario</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

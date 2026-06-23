@@ -1,0 +1,43 @@
+{% extends 'productos/base.html' %}
+
+{% block title %}Listado de Productos{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Proveedores</h2>
+    {% if user.is_authenticated %}
+        <a href="{% url 'productos:crear_proveedor' %}" class="btn btn-primary">+ Nuevo Proveedor</a>
+    {% endif %}
+</div>
+
+
+
+<div class="accordion" id="accordionExample">
+    {% for proveedor in proveedores%}
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{proveedor.id}}" aria-expanded="true" aria-controls="collapseOne">
+            {{proveedor.nombre}}
+        </button>
+        </h2>
+        <div id="collapse{{proveedor.id}}" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+        <div class="accordion-body">
+            <strong>Direccion: {{proveedor.direccion}}</strong> 
+            <br> Contacto: <code>{{proveedor.contacto}}</code> <br>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'productos:editar_proveedor' proveedor.id %}" class="btn btn-sm btn-warning">Editar</a>
+                {% endif %}
+                {% if user.is_staff %}
+                    <a href="{% url 'productos:eliminar_proveedor' proveedor.id %}" class="btn btn-sm btn-danger">Eliminar</a>
+                {% endif %}
+        </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="alert alert-primary" role="alert">
+        <h5 class="text-center">No hay proveedores registrados.</h5>
+    </div>
+        
+    {% endfor %}
+</div>
+{% endblock %}
