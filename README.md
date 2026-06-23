@@ -33,3 +33,5 @@ python manage.py runserver
 ```
 
 ## Autores
+Vanesa Martinez tirado 
+Jimena Loayza Caceres
